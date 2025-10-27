@@ -20,7 +20,7 @@ export function NavMain({ items }) {
                         return (
                             <Link key={item.title} to={item.url}>
                                 <SidebarMenuItem>
-                                    <SidebarMenuButton tooltip={item.title} isActive={isActive} >
+                                    <SidebarMenuButton tooltip={item.title} isActive={isActive} className='font-semibold cursor-pointer py-4'>
                                         {item.icon && <item.icon />}
                                         <span>{item.title}</span>
                                     </SidebarMenuButton>

@@ -181,7 +181,7 @@ export default function DashboardPage() {
          <h2 className="text-xl font-bold text-gray-800">Recent Disputed Transactions</h2>
          <Table className="w-full">
           <TableHeader>
-            <TableRow className="font-bold text-lg p-2">
+            <TableRow className="font-bold text-xl p-2">
               <TableHead >Date</TableHead>
               <TableHead>Amount</TableHead>
               <TableHead>Transections ID</TableHead>
@@ -189,7 +189,7 @@ export default function DashboardPage() {
           </TableHeader>
           <TableBody>
            {transections.map((transection) =>(
-            <TableRow key={transection} className="p-6">
+            <TableRow key={transection} className="p-6 text-lg">
               <TableCell className='font-semibold'>{transection.Date}</TableCell>
               <TableCell className='font-semibold'>{transection.amount}</TableCell>
               <TableCell className='font-semibold'>{transection.transectionID}</TableCell>
@@ -204,7 +204,7 @@ export default function DashboardPage() {
          <h2 className="text-xl font-bold text-gray-800">Latest Payment Events to be Reviewed</h2>
          <Table className="w-full">
            <TableHeader>
-            <TableRow className='font-bold text-lg p-2'>
+            <TableRow className='font-bold text-xl p-2'>
               <TableCell>Transection ID</TableCell>
               <TableCell>Sender</TableCell>
               <TableCell>Receiver</TableCell>
@@ -212,7 +212,7 @@ export default function DashboardPage() {
            </TableHeader>
            <TableBody>
             {payments.map((payment) =>(
-              <TableRow key={payment} className="p-6">
+              <TableRow key={payment} className="p-6 text-lg">
                 <TableCell className='font-semibold'>{payment.transectionID}</TableCell>
                 <TableCell className='font-semibold'>{payment.Sender}</TableCell>
                 <TableCell className='font-semibold'>{payment.Reciever}</TableCell>

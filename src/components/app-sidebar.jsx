@@ -16,56 +16,26 @@ import { BookCheck,  Calculator,  CreditCard,  CreditCardIcon,  DollarSign,  Fil
 
 // This is sample data.
 const data = {
-  navMain: [
-    {
-      title: "Customers",
-      url: "/dashboard",
-      icon: Users2
-    },
-    {
-      title: "Verification",
-      icon: Users
-    },
-    {
-        title: "Registration",
-        icon: BookCheck
-    },
-    {
-      title: "Agents",
-      icon: User
-    },
-    {
-      title: "Merchants",
-      icon: Calculator
-    },
-    {
-      title: "Reports",
-      icon: FileText
-    },
 
-    {
-      title: "All Transections",
-      icon: DollarSign
-    },
-    {
-        title: "Payment methods",
-        icon: CreditCard
-    },
-    {
-        title: "Debit methods",
-        icon: CreditCardIcon
-    },
-    {
-        title: "Support Tickets",
-        icon: Ticket
-    }
+    management: [
+      { title: "Customers", url: "/dashboard", icon: Users2},
+      {title: "Verification", icon: Users},
+      {title: "Registration", icon: BookCheck },
+      {title: "Agents", icon: User },
+      {title: "Merchants", icon: Calculator },
+      {title: "Reports", icon: FileText },
 
+    ],
 
-
-   
-
-  ],
-}
+    finance: [
+      {title: "All Transections", icon: DollarSign },
+      {title: "Payment methods", icon: CreditCard },
+      {title: "Debit methods", icon: CreditCardIcon },
+    ],
+    support:[
+      {title: "Support Tickets", icon: Ticket}
+    ],
+};
 
 export function AppSidebar({ ...props }) {
   return (
@@ -76,14 +46,28 @@ export function AppSidebar({ ...props }) {
           <SidebarMenuButton asChild className="">
             <div>
               <LayoutDashboardIcon/>
-              <span className="font-semibold text-xl">Dashboard</span>
+              <span className="font-bold text-xl">Dashboard</span>
             </div>
           </SidebarMenuButton>
           </SidebarMenuSubItem>
         </SidebarMenu>
       </SidebarHeader>
-      <SidebarContent className="font-semibold">
-        <NavMain items={data.navMain}/>
+      <SidebarContent>
+        {/* management section */}
+        <div>
+          <h4 className="px-4 text-gray-950  text-lg font-semibold">Users and Verfications</h4>
+          <NavMain items={data.management}/>
+        </div>
+        {/* financial section */}
+        <div>
+          <h4 className="px-4 text-gray-950  text-lg font-semibold">Transections</h4>
+          <NavMain items={data.finance}/>
+        </div>
+        {/* support section */}
+        <div>
+          <h4 className="px-4 text-gray-950  text-lg font-semibold">Support</h4>
+          <NavMain items={data.support}/>
+        </div>
       </SidebarContent>
       <SidebarRail />
     </Sidebar>
